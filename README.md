@@ -87,3 +87,10 @@ Fonts are loaded from Google Fonts in the `<head>` of each page: Anton (display)
 - `i-saw-the-clips.html` is a self-contained interactive page (its own styles and scripts, no build step). Edit its text directly in that file.
 - It is featured on `culture-lab.html` (the `#featured` section, right under the hero) and on the Home page (the first card in "From the Culture Lab"). Both use the preview image `assets/img/i-saw-the-clips-preview.jpg`.
 - The Handshake mission credit sits in a short note near the bottom of the project page.
+
+## Analytics
+
+Visits are counted with [GoatCounter](https://www.goatcounter.com) (free, no cookies). The script is in each page's `<head>`, and the dashboard is at `https://zoebaumrind.goatcounter.com`.
+
+- Resume downloads, LinkedIn clicks and email clicks show up as their own entries (`resume-download`, `linkedin-click`, `email-click`).
+- Add `?ref=something` to a shared link and GoatCounter lists `something` under **Referrers**, so you can tell which shared link was opened.
