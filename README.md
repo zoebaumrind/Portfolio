@@ -84,9 +84,9 @@ Fonts are loaded from Google Fonts in the `<head>` of each page: Anton (display)
 
 ## Featured project: I Saw the Clips.
 
-- `i-saw-the-clips.html` is a self-contained interactive page (its own styles and scripts, no build step). Edit its text directly in that file.
-- It is featured on `culture-lab.html` (the `#featured` section, right under the hero) and on the Home page (the first card in "From the Culture Lab"). Both use the preview image `assets/img/i-saw-the-clips-preview.jpg`.
-- The Handshake mission credit sits in a short note near the bottom of the project page.
+- The project now lives in its own repo and site: https://zoebaumrind.github.io/i-saw-the-clips/ (repo `zoebaumrind/i-saw-the-clips`). Edit its text there.
+- It is featured on `culture-lab.html` (the `#featured` section, right under the hero) and on the Home page (the first card in "From the Culture Lab"). Both link to the new site and use the preview image `assets/img/i-saw-the-clips-preview.jpg`.
+- `i-saw-the-clips.html` here is only a redirect, so older links still work.
 
 ## Analytics
 
