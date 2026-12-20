@@ -94,3 +94,8 @@ Visits are counted with [GoatCounter](https://www.goatcounter.com) (free, no coo
 
 - Resume downloads, LinkedIn clicks and email clicks show up as their own entries (`resume-download`, `linkedin-click`, `email-click`).
 - Add `?ref=something` to a shared link and GoatCounter lists `something` under **Referrers**, so you can tell which shared link was opened.
+
+## GitHub and "Things I've built"
+
+- A GitHub link (github.com/zoebaumrind) is in every page footer, on the Contact list, and next to LinkedIn on the About page. Clicks show up in GoatCounter as `github-click`.
+- The Home page has a "Things I've built" section (`#projects`) with cards for no context!, Somewhere in 2027, and The Unfinished Internet. To add a project, copy one `<article class="card">` there. Put links inside its `<div class="links">`.

@@ -304,6 +304,8 @@ p:last-child { margin-bottom: 0; }
 .card p { font-size: 0.98rem; }
 .card .more { margin-top: auto; font-weight: 700; text-decoration: none; }
 .card .more::after { content: " →"; }
+.card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.card .links .more { margin-top: 0; }
 .card .index {
   position: absolute; top: -12px; right: 18px;
   font-family: var(--font-display); font-size: 1rem; color: var(--cream);
