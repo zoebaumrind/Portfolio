@@ -99,3 +99,7 @@ Visits are counted with [GoatCounter](https://www.goatcounter.com) (free, no coo
 
 - A GitHub link (github.com/zoebaumrind) is in every page footer, on the Contact list, and next to LinkedIn on the About page. Clicks show up in GoatCounter as `github-click`.
 - The Home page has a "Things I've built" section (`#projects`) with cards for no context!, Somewhere in 2027, and The Unfinished Internet. To add a project, copy one `<article class="card">` there. Put links inside its `<div class="links">`.
+
+### The "Things I've built" cards update themselves
+
+A GitHub Action (`.github/workflows/update-projects.yml`) rebuilds the cards between `<!-- PROJECTS:START -->` and `<!-- PROJECTS:END -->` in `index.html` every day at 7 AM Eastern, or anytime from the Actions tab ("Run workflow"). Each card comes from a public repo's About box: description, website, and topics (the tags). Don't hand-edit the cards; edit the About box on GitHub instead. Display names, skipped repos, and button labels are at the top of `.github/scripts/update_projects.py`.
