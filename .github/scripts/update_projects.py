@@ -26,6 +26,12 @@ TITLES = {
 }
 # Fallback site links for repos whose About box has no website yet.
 WEBSITES = {"no-context": "https://no-context-game.netlify.app/"}
+# Tags for repos whose About box has no topics yet (topics win once added).
+TAGS = {
+    "no-context": ["Party game", "Multiplayer"],
+    "somewhere-in-2027": ["Interactive story", "Illustration"],
+    "unfinished-internet": ["Digital garden", "Film & culture"],
+}
 # Button text for the site link (default "Visit it").
 LINK_LABELS = {"no-context": "Play it", "somewhere-in-2027": "Explore it"}
 START, END = "<!-- PROJECTS:START -->", "<!-- PROJECTS:END -->"
@@ -46,13 +52,25 @@ def title(name):
     return TITLES.get(name.lower()) or name.replace("-", " ").replace("_", " ").title()
 
 
+def strip_title(desc, name):
+    """Drop a leading "Name — " from a description that repeats the card title."""
+    desc = (desc or "").strip()
+    m = re.match(r"\s*" + re.escape(name) + r"\s*[—–:-]\s*", desc, re.I)
+    if m and desc[m.end():]:
+        rest = desc[m.end():]
+        return rest[0].upper() + rest[1:]
+    return desc
+
+
 def tag_text(topic):
     return topic.replace("-", " ").capitalize()
 
 
 def card(r):
     e = lambda s: html.escape(s or "", quote=True)
-    tags = [tag_text(t) for t in (r.get("topics") or [])[:2]] or ([r["language"]] if r.get("language") else [])
+    tags = ([tag_text(t) for t in (r.get("topics") or [])[:2]]
+            or TAGS.get(r["name"].lower())
+            or ([r["language"]] if r.get("language") else []))
     site = (r.get("homepage") or "").strip()
     slug = r["name"].lower()
     if not site:
@@ -63,8 +81,9 @@ def card(r):
     if tags:
         lines.append('  <div class="tags">' + "".join(f'<span class="tag">{e(t)}</span>' for t in tags) + "</div>")
     lines.append(f'  <h3 class="display">{e(title(r["name"]))}</h3>')
-    if r.get("description"):
-        lines.append(f'  <p>{e(r["description"])}</p>')
+    desc = strip_title(r.get("description"), title(r["name"]))
+    if desc:
+        lines.append(f'  <p>{e(desc)}</p>')
     lines.append('  <div class="links">')
     if site:
         lines.append(f'    <a class="more" href="{e(site)}" data-goatcounter-click="play-{slug}" target="_blank" rel="noopener">{LINK_LABELS.get(slug, "Visit it")}</a>')
